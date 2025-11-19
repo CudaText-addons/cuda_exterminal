@@ -3,7 +3,7 @@ title=ExTerminal
 desc=Mimics real interactive terminal behaviour. You can use console apps like nano/vim/etc. Resides in a bottom panel.
 type=cudatext-plugin
 subdir=cuda_exterminal
-homepage=https://github.com/veksha/cuda_exterminal
+homepage=https://github.com/CudaText-addons/cuda_exterminal
 
 [item0]
 section=events
