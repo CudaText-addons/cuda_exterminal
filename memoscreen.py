@@ -144,17 +144,27 @@ class MemoScreen(HistoryScreen):
 
         # show marker count in terminal header
         #dlg_proc(self.h_dlg, DLG_CTL_PROP_SET, name='header', prop={
-            #'cap': '{} markers'.format(len(self.memo.attr(MARKERS_GET)))
+            #'cap': '{} markers'.format(len(self.memo.attr(MARKERS_GET_DICT)))
         #})
 
         self.dirty.clear()
         self.ro()
 
     def apply_url_markers(self, tag='', info=''):
-        url_markers = [m for m in self.memo.attr(MARKERS_GET) if m[0] == -100] # url markers have tag -100
+        url_markers = [m for m in self.memo.attr(MARKERS_GET_DICT) if m['tag'] == -100] # url markers have tag -100
         for m in url_markers:
-            for x in range(m[1], m[1]+m[3]): # sadly only non-multiline URLs will be colored/underlined
-                self.memo.attr(MARKERS_ADD, 0, x, m[2], 1, m[4], m[5], m[6], border_down=m[12])
+            for x in range(m['x'], m['x']+m['len']): # sadly only non-multiline URLs will be colored/underlined
+                self.memo.attr(
+                    MARKERS_ADD,
+                    tag = 0,
+                    x = x,
+                    y = m['y'],
+                    len = 1,
+                    color_font = m['color_font'],
+                    color_bg = m['color_bg'],
+                    color_border = m['color_border'],
+                    border_down = m['border_down']
+                    )
 
 
     def get_colors(self, x, y, chars):
