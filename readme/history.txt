@@ -1,3 +1,6 @@
+2025.11.19
+- fix: avoid deprecated API: MARKERS_GET (by Alexey T.)
+
 2024.05.24
 + add: command "CD to current file's directory" (by @arakel2)
 + add: option in plugins.ini "ctrl_c", set to '1' to enable Ctrl+C hotkey in terminal (by @arakel2)
