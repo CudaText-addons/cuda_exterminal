@@ -289,7 +289,7 @@ class Terminal:
             self.screen.memo_update()
             self.screen.refresh_caret()
 
-            self.memo.set_prop(PROP_SCROLL_VERT, self.screen.top-1)
+            self.memo.set_prop(PROP_SCROLL_VERT_INFO, {'pos': self.screen.top-1})
 
             if not IS_WIN: # on Linux memo is not immediately repainted for some reason
                 #self.memo.action(EDACTION_UPDATE) # doesn't repaint

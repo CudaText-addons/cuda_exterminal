@@ -1,3 +1,6 @@
+2026.07.08
+- fix: avoid deprecated API: PROP_SCROLL_VERT (by Alexey T.)
+
 2025.11.19
 - fix: avoid deprecated API: MARKERS_GET (by Alexey T.)
 
