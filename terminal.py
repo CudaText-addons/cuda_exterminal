@@ -219,7 +219,7 @@ class Terminal:
         self.stream.attach(self.screen)
 
     def execute_shell(self):
-        cwd = os.path.dirname(ed.get_filename())
+        cwd = os.path.dirname(ed.get_prop(PROP_FN, ''))
         if not os.path.isdir(cwd):
             cwd = None
         all_env = dict(os.environ)
@@ -293,7 +293,7 @@ class Terminal:
 
             if not IS_WIN: # on Linux memo is not immediately repainted for some reason
                 #self.memo.action(EDACTION_UPDATE) # doesn't repaint
-                #app_idle() # does repaint but is heavy
+                #app_proc(PROC_IDLE, '') # does repaint but is heavy
                 pass
 
             pass;               DEBUG_FEED and self.dstream.feed(self.btext.decode(ENC, errors='replace'))

@@ -153,7 +153,7 @@ class Command:
             self.new_terminal_tab(focus=focus)
             # wait for shell
             while self.terminals[0].shell is None:
-                app_idle()
+                app_proc(PROC_IDLE, '')
                 if self.terminals[0].shell == False:
                     # error while executing shell, break from loop
                     break
@@ -192,7 +192,7 @@ class Command:
                     ed.set_caret(x, y+1)
 
     def run_current_file(self):
-        fn = ed.get_filename()
+        fn = ed.get_prop(PROP_FN, '')
         if fn:
             t = self.get_active_terminal()
             if t:
@@ -200,7 +200,7 @@ class Command:
                 t.write('"'+fn+'"\r')
 
     def cd_current_file_directory(self):
-        fn = ed.get_filename()
+        fn = ed.get_prop(PROP_FN, '')
         head, tail = os.path.split(fn)
         if fn:
             t = self.get_active_terminal()
