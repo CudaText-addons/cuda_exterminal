@@ -1,11 +1,7 @@
 #!/usr/bin/env python
 # Ported to Python from http://www.vim.org/scripts/script.php?script_id=1349
 
-from cudax_lib import get_translation
-_ = get_translation(__file__)  # I18N
-
-print(_("Color indexes should be drawn in bold text of the same color."))
-print("")
+# print(_("Color indexes should be drawn in bold text of the same color."))
 
 colored = [0] + [0x5f + 40 * n for n in range(0, 5)]
 colored_palette = [
